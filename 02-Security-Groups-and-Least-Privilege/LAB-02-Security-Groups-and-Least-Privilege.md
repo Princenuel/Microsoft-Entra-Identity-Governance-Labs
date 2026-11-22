@@ -2,11 +2,11 @@
 
 ## Overview
 
-In this lab, I built a departmental access model in a **separate Microsoft Entra ID P2 trial tenant**. I recreated five fictional employee identities, assigned P2 licences for the premium-capability exercises, created five assigned-membership security groups and connected the IT-Support group to a sample SAML enterprise application.
+In this lab, I built a departmental access model in a **separate Microsoft Entra ID P2 tenant**. I recreated five fictional employee identities, assigned P2 licences for the premium-capability exercises, created five assigned-membership security groups and connected the IT-Support group to a sample SAML enterprise application.
 
 I then tested both sides of application assignment: Amina Yusuf, a member of IT-Support, completed a successful SAML 2.0 sign-in; Grace Bello, who was not assigned to the application or a group with application access, received `AADSTS50105`.
 
-> **Tenant boundary:** Lab 01 was completed in my original Entra Free tenant. Lab 02 was built in a different tenant under my DeepTech AI & IT Solutions lab environment. I treated them as separate identity boundaries and recreated the five synthetic users in the P2 tenant. I have not published tenant IDs, tenant domains or user principal names.
+> **Tenant boundary:** Lab 01 was completed in my original Entra Free tenant. Lab 02 was built in a different tenant under my DeepTech AI & IT Solutions lab environment. I treated them as separate identity boundaries and recreated the five random users in the P2 tenant. I have not published tenant IDs, tenant domains or user principal names.
 
 ## Objectives
 
@@ -55,7 +55,7 @@ I kept the password-bearing import CSV out of GitHub. The P2 user-list screensho
 
 ## 2. I assigned P2 licences deliberately
 
-I used the Microsoft 365 admin centre's **Manage product licences** workflow to assign Microsoft Entra ID P2 to the five test employees. The allocation view showed five of five users assigned. Combined with the administrator's existing assignment, the tenant showed six assigned of 25, leaving 19 available.
+I used the Microsoft 365 admin centre's **Manage product licences** workflow to assign Microsoft Entra ID P2 to the five test employees. Combined with the administrator's existing assignment, the tenant showed six assigned of 25, leaving 19 available.
 
 I did not assign product licences to the two emergency-access identities.
 
@@ -73,7 +73,7 @@ I created the following groups as **Security** groups with **Assigned** membersh
 
 I added each user directly to the relevant group and checked the membership view. The group list showed five security groups. The evidence set includes direct-membership examples for IT-Support and Finance-Users, alongside the full group inventory.
 
-**Why assigned membership:** For this exercise, I wanted membership to be explicitly controlled by an administrator. A user is added to the group that matches the resource access they require. I did not use nested-group membership for the enterprise-application assignment; Entra's assignment warning makes clear that assignment to a group does not cascade to nested groups.
+**Why assigned membership:** For this exercise, I wanted membership to be explicitly controlled by an administrator. A user is added to the group that matches the resource access they require. I did not use nested-group membership for the enterprise-application assignment; In Microsoft Entra assignment to a group does not cascade to nested groups.
 
 ## 4. I reviewed privileged directory-role assignments
 
