@@ -26,7 +26,7 @@ I used this lab to practise how to:
 
 | Item | Observed configuration |
 |---|---|
-| Identity platform | Microsoft Entra ID P2 trial |
+| Identity platform | Microsoft Entra ID P2  |
 | Tenant | Separate DeepTech AI & IT Solutions test tenant |
 | P2 entitlement | 25 total licences shown in the tenant |
 | P2 assignments after test-user licensing | 6 assigned: administrator plus five test employees |
