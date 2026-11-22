@@ -37,7 +37,7 @@ Each lab contains the business scenario, objectives, environment, implementation
 
 ## Security and privacy
 
-I use synthetic identities and dedicated lab tenants. I do not commit password-bearing CSVs, passwords, private keys, SAML request/response payloads, tenant GUIDs, UPNs, request/correlation IDs, token identifiers or unredacted sign-in logs. I redact screenshots before placing them in this repository.
+I use random identities and dedicated lab tenants. I do not commit password-bearing CSVs, passwords, private keys, SAML request/response payloads, tenant GUIDs, UPNs, request/correlation IDs, token identifiers or unredacted sign-in logs. I redact screenshots before placing them in this repository.
 
 ## Author
 
