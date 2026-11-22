@@ -2,34 +2,36 @@
 
 ## Overview
 
-This lab demonstrates bulk creation of internal user identities in Microsoft Entra ID using the tenant-provided CSV template. The exercise uses a fictional organisation, *DeepNode Technologies*, to practise a repeatable onboarding task without using production employee records.
+I used a dedicated Microsoft Entra ID Free test tenant to practise bulk creation of internal identities with the tenant-provided CSV template. I used the fictional organisation **DeepNode Technologies** and five synthetic employee records so that no production employee data was involved.
 
-*Observed outcome:* Five test user accounts were imported. The subsequent Microsoft Entra *All users* view displayed eight accounts in total: three accounts that existed before the exercise plus the five newly created test users.
+**Observed outcome:** I submitted five new user records successfully. The All users page showed eight accounts after the operation: the three accounts that existed before the exercise plus the five test identities.
 
 ## Objectives
 
+In this lab, I practised how to:
+
 - Locate the Microsoft Entra bulk user creation workflow.
-- Download and work with the tenant-provided CSV template.
-- Populate identity, job and organisational attributes.
-- Set the account-enabled field to `false` during initial provisioning.
-- Upload the CSV and review the bulk operation submission.
-- Verify that the new identities appear in the tenant.
+- Download and preserve the tenant-provided CSV structure.
+- Populate identity, job-title, department and location attributes.
+- Set the `accountEnabled` field to `false` in the import file.
+- Submit the bulk operation and review its result.
+- Verify that the new identities appeared in the tenant.
 
 ## Lab environment
 
-| Item | Lab configuration |
+| Item | Configuration |
 |---|---|
 | Identity platform | Microsoft Entra ID |
-| Tenant plan observed | Microsoft Entra Free |
-| Administrator role used | Global Administrator |
+| Tenant plan | Microsoft Entra ID Free |
+| Administrator role | Global Administrator |
 | Provisioning method | Users → Bulk operations → Bulk create |
 | User type | Member |
-| Test users imported | 5 |
-| Account-enabled value supplied in CSV | `false` for all five test users |
+| Test identities imported | 5 |
+| `accountEnabled` supplied in CSV | `false` for all five records |
 
-> *Privacy:* Screenshots in this repository have been redacted to hide sign-in identifiers, signed-in account details and existing account records. It is a secure practice to never publish tenant IDs, full tenant domains, administrator UPNs, initial passwords, access tokens, or unredacted administrative screenshots.
+> **Tenant boundary:** This first lab was completed in my original Entra Free test tenant. Lab 02 was later built in a separate Entra ID P2 trial tenant. The two tenants are independent; the P2 licence does not transfer between them.
 
-## Test identities
+## Synthetic test identities
 
 | Display name | Job title | Department |
 |---|---|---|
@@ -39,79 +41,67 @@ This lab demonstrates bulk creation of internal user identities in Microsoft Ent
 | Tunde Adeyemi | Project Manager | Project |
 | Chika Nwosu | SharePoint Engineer | Project |
 
-These job titles and departments are scenario data. They do not grant Microsoft Entra directory roles or application permissions.
+These names, job titles and departments are fictional scenario data. They do not, by themselves, confer directory roles or application permissions.
 
-## Procedure
+## Implementation
 
+### 1. I reviewed the existing user inventory
 
+I opened **Entra ID → Users → All users** and reviewed the three accounts already present. I retained those accounts and excluded them from the new-user CSV to avoid duplicate identities.
 
-### 1. Download and populate the tenant CSV template
+### 2. I downloaded the tenant CSV template
 
-1. Open **Users → Bulk operations → Bulk create**.
-2. Download the CSV template offered by the tenant.
-3. Preserve the template's version information, column headings and required structure.
-4. Populate the template with the five test identities.
-5. I used the tenant's verified `onmicrosoft.com` domain to construct each test user's user principal name (UPN).
-6. Set **Account enabled** to `false` for each of the five records.
-7. I used fictional placeholder values for contact and office fields.
-8. I used unique temporary passwords for the lab accounts.
-9. Save the completed file in the CSV format expected by the tenant template.
+I opened **Users → Bulk operations → Bulk create** and downloaded the CSV template supplied by the tenant. I preserved its column headings and required structure rather than creating a custom import schema.
 
-The tenant template included fields for display name, user principal name, initial password, account-enabled state, first and last name, job title, department, usage location and contact/location attributes.
+### 3. I populated the five test records
 
-**Security control:** The completed CSV contained initial passwords. It was not be committed to Git. The CSV is intentionally excluded from the git version control.
+I completed the required display-name, UPN, password, first-name, last-name, job-title and department fields. I also populated the optional location and contact fields with clearly fictional lab values.
 
-### 2. Upload the CSV
+I set **Account enabled** to `false` on all five CSV records. This was the initial provisioning state supplied to the bulk-import workflow; the CSV setting is distinct from a later, independent verification of each account's sign-in status.
 
-1. Return to **Users → Bulk operations → Bulk create**.
-2. Upload the completed tenant-template CSV.
-3. Confirm that the portal reports that the file uploaded successfully.
+**Credential handling:** The import file contained initial passwords. I kept that file out of the repository and did not include passwords or credential-bearing CSVs in the evidence pack.
 
-![Microsoft Entra bulk-create CSV file uploaded successfully; account details redacted](screenshots/01-csv-file-uploaded-redacted.png)
+### 4. I uploaded and submitted the CSV
 
-### 3. Submit the bulk operation
+I returned to **Users → Bulk operations → Bulk create**, uploaded the completed CSV, reviewed the upload confirmation and submitted the bulk operation. I checked the operation result before refreshing the All users view.
 
-1. After the file upload succeeds, I submited the bulk-create operation.
-2. Observed the success notification confirming that the bulk-create submission was successful.
-3. Monitor the bulk operation result.
+### 5. I verified the resulting user inventory
 
-![Microsoft Entra bulk-create submission success notification; account details redacted](screenshots/02-bulk-create-submission-success-redacted.png)
+After refreshing **All users**, I observed eight accounts in total: three pre-existing accounts and five newly created test users. The evidence also shows the new users as Member accounts.
 
-### 4. Verify user creation
+## Results and validation
 
-1. Navigate to **Users → All users**.
-2. Refresh the list.
-3. Confirm that the five test identities appear.
-4. Compare the resulting user count with the pre-import count.
+| Validation | Result |
+|---|---|
+| CSV upload accepted | Passed |
+| Bulk-create submission accepted | Passed |
+| Five test identities visible after import | Passed |
+| All users total increased from 3 to 8 | Passed |
+| New identities displayed as Member users | Passed |
+| `accountEnabled=false` supplied for all five CSV rows | Configured in the import file |
+| Each account's post-import sign-in state independently verified | Not claimed by this evidence set |
 
-**Observed result:** The All users page displayed eight accounts after the import: three pre-existing accounts plus five newly created test users. The five newly created test identities were visible as **Member** users.
+The post-import user-list screenshot verifies that the accounts exist. It does not, by itself, prove that every account remained disabled after provisioning. I keep that distinction explicit in the lab record.
 
-![Microsoft Entra All users page after import; UPNs and pre-existing account details redacted](screenshots/03-users-after-import-redacted.png)
+## Security controls and lessons learned
 
+- I used a dedicated test tenant and synthetic employee records.
+- I supplied `accountEnabled=false` during initial provisioning so the accounts were not intended to be immediately usable.
+- I kept the password-bearing CSV out of Git and public documentation.
+- I treated user creation, group membership, directory-role assignment and resource access as separate administrative tasks.
+- I redacted screenshots to avoid revealing tenant identifiers, UPNs, administrator details and other sign-in information.
+- I verified the resulting user count rather than treating the upload-success notification as proof that all records were visible.
 
-## Security considerations
+## Evidence
 
-- I Kept initial passwords out of Git history and public documentation.
-- I did not commit the completed import CSV.
-- I kept the administrator account separate from ordinary test-user accounts.
-- I Provisioned accounts disabled since accounts were created in bulk, hence further configuration is required before first sign-in.
-- I Redacted tenant identifiers, full domains, email addresses, phone numbers and other sensitive details from screenshots.
-
-## Lessons learned
-
-- Bulk provisioning is a repeatable way to create multiple large number identities consistently.
-- The tenant-provided CSV template should be treated as the source of truth for column names and formatting.
-- A successful import and a secure account configuration are separate validation tasks.
-- Initial passwords and sensitive identity data must be protected from source control.
+The `screenshots/` directory contains redacted evidence for the CSV upload stage, successful bulk-create submission and post-import user inventory.
 
 ## Next lab
 
-**Lab 02 — Security Groups and Least Privilege**
-
-The next exercise will create assigned security groups, add the appropriate test users, and distinguish group membership, directory roles and resource permissions.
+**Lab 02 — Security Groups and Least Privilege.** I use a separate Entra ID P2 trial tenant to organise users into departmental security groups and demonstrate application-level assignment and federated sign-in.
 
 ---
 
 **Author:** Emmanuel Chukwuemeka  
 **Certification:** Microsoft Certified: Identity and Access Administrator Associate (SC-300)  
-**Environment:** Dedicated Microsoft Entra ID test tenant
+**Environment:** Dedicated Microsoft Entra ID Free test tenant
