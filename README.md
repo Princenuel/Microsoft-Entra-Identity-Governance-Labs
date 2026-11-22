@@ -2,7 +2,7 @@
 
 ## Project overview
 
-I am documenting hands-on Microsoft Entra ID administration, identity and access management (IAM), and identity-governance exercises in dedicated test tenants. The scenarios use fictional organisation and employee data; they do not use production identities.
+I am documenting hands-on Microsoft Entra ID administration, identity and access management (IAM), and identity-governance exercises in dedicated test tenants. The scenarios use fictional organisation and employee data.
 
 ## Lab roadmap
 
@@ -17,7 +17,7 @@ I am documenting hands-on Microsoft Entra ID administration, identity and access
 ## Environments
 
 - **Lab 01:** Microsoft Entra ID Free test tenant.
-- **Lab 02:** Separate Microsoft Entra ID P2 trial tenant. The P2 licence is tenant-scoped and was not shared with the Lab 01 tenant.
+- **Lab 02:** Separate Microsoft Entra ID P2 tenant. The P2 licence is tenant-scoped and was not shared with the Lab 01 tenant.
 
 ## Technologies and concepts
 
