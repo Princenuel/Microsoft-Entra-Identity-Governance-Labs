@@ -63,11 +63,25 @@ I set **Account enabled** to `false` on all five CSV records. This was the initi
 
 ### 4. I uploaded and submitted the CSV
 
-I returned to **Users → Bulk operations → Bulk create**, uploaded the completed CSV, reviewed the upload confirmation and submitted the bulk operation. I checked the operation result before refreshing the All users view.
+I returned to **Users → Bulk operations → Bulk create** and uploaded the completed CSV. I reviewed the upload confirmation before submitting the bulk operation.
+
+![Bulk-create CSV uploaded successfully](screenshots/01-csv-upload-stage-redacted.png)
+
+*Figure 1. I uploaded the completed CSV through the Microsoft Entra bulk-create workflow. The password-bearing CSV is not included in this repository.*
+
+I then submitted the bulk operation and checked the operation result before refreshing the All users view.
+
+![Bulk user creation submission succeeded](screenshots/02-bulk-create-submission-success-redacted.png)
+
+*Figure 2. I verified that Microsoft Entra accepted the bulk-create submission before checking the resulting user inventory.*
 
 ### 5. I verified the resulting user inventory
 
 After refreshing **All users**, I observed eight accounts in total: three pre-existing accounts and five newly created test users. The evidence also shows the new users as Member accounts.
+
+![All users after the bulk import](screenshots/03-users-after-import-redacted.png)
+
+*Figure 3. I checked the All users inventory after the import and confirmed that the five test identities had been added to the three accounts that were already present.*
 
 ## Results and validation
 
