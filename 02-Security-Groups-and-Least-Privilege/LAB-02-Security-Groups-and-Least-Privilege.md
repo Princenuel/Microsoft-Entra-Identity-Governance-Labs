@@ -6,7 +6,7 @@ In this lab, I built a departmental access model in a **separate Microsoft Entra
 
 I then tested both sides of application assignment: Amina Yusuf, a member of IT-Support, completed a successful SAML 2.0 sign-in; Grace Bello, who was not assigned to the application or a group with application access, received `AADSTS50105`.
 
-> **Tenant boundary:** Lab 01 was completed in my original Entra Free tenant. Lab 02 was built in a different tenant under my DeepTech AI & IT Solutions lab environment. I treated them as separate identity boundaries and recreated the five random users in the P2 tenant. I have not published tenant IDs, tenant domains or user principal names.
+> **Tenant boundary:** Lab 01 was completed in my original Entra Free tenant. Lab 02 was built in a different tenant under my DeepTech AI & IT Solutions lab environment. I treated them as separate identity boundaries and recreated the five random users in the P2 tenant. I did not published tenant IDs, tenant domains or user principal names.
 
 ## Objectives
 
@@ -28,7 +28,7 @@ I used this lab to practise how to:
 |---|---|
 | Identity platform | Microsoft Entra ID P2  |
 | Tenant | Separate DeepTech AI & IT Solutions test tenant |
-| P2 entitlement | 25 total licences shown in the tenant |
+| P2 entitlement | 25 total licences in the tenant |
 | P2 assignments after test-user licensing | 6 assigned: administrator plus five test employees |
 | P2 licences available at that point | 19 |
 | Test employees | 5 synthetic Member accounts |
@@ -41,7 +41,7 @@ The SAML Toolkit identifies itself as a sample application and describes its cur
 
 ## 1. I recreated the five test identities
 
-I downloaded the bulk-create CSV template from the new P2 tenant and populated it with the five synthetic employees. I used the new tenant's own sign-in domain, generated separate initial passwords and set `accountEnabled=false` in the CSV for all five records.
+I downloaded the bulk-create CSV template from the new P2 tenant and populated it with the five fictional employees. I used the new tenant's own sign-in domain, generated separate initial passwords and set `accountEnabled=false` in the CSV for all five records.
 
 | Employee | Job title | Department | Assigned group |
 |---|---|---|---|
@@ -51,7 +51,6 @@ I downloaded the bulk-create CSV template from the new P2 tenant and populated i
 | Tunde Adeyemi | Project Manager | Project | Project-Team |
 | Chika Nwosu | SharePoint Engineer | Project | SharePoint-Editors |
 
-I kept the password-bearing import CSV out of GitHub. The P2 user-list screenshot shows six accounts in the new tenant at that stage: the five fictitious employees plus the administrator account.
 
 ![Five test users created in the separate P2 tenant](screenshots/01-p2-test-users-created-redacted.png)
 
@@ -87,29 +86,29 @@ I added each user directly to the relevant group and checked the membership view
 
 ![IT-Support direct membership](screenshots/04-it-support-direct-membership.png)
 
-*Figure 4. I checked the IT-Support group and verified Amina Yusuf as its direct member.*
+*Figure 4. Amina Yusuf is a direct member of the IT-Support group*
 
 ![Finance-Users direct membership](screenshots/05-finance-direct-membership.png)
 
-*Figure 5. I checked Finance-Users and verified Grace Bello as its direct member. I applied the same assigned-membership approach to the remaining groups.*
+*Figure 5.Grace Bello is a direct member of the Finance-Users. I applied the same assigned-membership approach to the remaining groups.*
 
 **Why assigned membership:** For this exercise, I wanted membership to be explicitly controlled by an administrator. A user is added to the group that matches the resource access they require. I did not use nested-group membership for the enterprise-application assignment; In Microsoft Entra, assignment to a group does not cascade to nested groups.
 
 ## 4. I reviewed privileged directory-role assignments
 
-I inspected the Global Administrator role and the PIM **Active assignments** view. The active assignment table showed three direct, assigned, permanent Global Administrator assignments: my administrator account and the two emergency-access accounts. The five ordinary test employees did not appear in that Global Administrator active-assignment list.
+I inspected the Global Administrator role and the PIM **Active assignments** view. my administrator account and the two emergency-access accounts. 
 
 ![PIM active Global Administrator assignments](screenshots/06-pim-global-administrator-assignments-redacted.png)
 
-*Figure 6. I reviewed PIM Active assignments and confirmed the three direct, permanent Global Administrator assignments. Account identifiers have been redacted.*
+*Figure 6. I reviewed PIM Active assignments and confirmed the three direct, permanent Global Administrator assignments.*
 
-Amina's user profile separately displayed **No administrator access**.
+Amina's user profile was configured with the **No administrator access**.
 
 ![Amina's profile showing IT-Support membership and no administrator access](screenshots/07-amina-group-and-no-admin-role-redacted.png)
 
 *Figure 7. I verified that Amina retained her IT-Support membership without receiving directory administrator access.*
 
-I created two cloud-only emergency-access accounts and assigned each a direct, permanent Global Administrator role. They were unlicensed. This lab screenshot confirms the role assignments; independent phishing-resistant authentication registration and recovery-sign-in validation are separate hardening tasks and are not claimed as completed here.
+I created two cloud-only emergency-access accounts and assigned each a direct, permanent Global Administrator role. They were unlicensed.
 
 ## 5. I configured the enterprise application access boundary
 
@@ -128,7 +127,7 @@ I assigned the **IT-Support** security group to the application with its default
 
 *Figure 8. I enabled the application assignment requirement so that users must be directly assigned or belong to an assigned group.*
 
-The IT-Support group's Applications view subsequently showed the DeepNode application as directly assigned.
+ The DeepNode application was directly assigned to the IT-Support group as shown below
 
 ![DeepNode application assigned to IT-Support](screenshots/09-it-support-group-assigned-to-app.png)
 
@@ -140,7 +139,7 @@ I also removed Amina from the app registration's Owners list. To ensure Amina's 
 
 *Figure 10. I removed Amina from the application registration's Owners list, separating ordinary application use from application-management privileges.*
 
-**Security distinction:** Being a valid tenant user does not automatically entitle someone to every enterprise application. With **Assignment required** set to Yes, the user must have an individual assignment or qualify through an assigned group.
+**Security distinction:** Being a valid tenant user does not automatically entitle someone to every enterprise application. With **Assignment required** set to Yes, the user must have an individual assignment or qualify through an assigned group as the case of the IT-Support group.
 
 ## 6. I configured SAML 2.0 federation
 
@@ -167,13 +166,12 @@ I registered a matching Amina test identity in the SAML Toolkit and created a To
 | NameID source | `user.userprincipalname` |
 | Signing certificate | Microsoft Entra token-signing certificate (raw public certificate) |
 
-I redacted tenant-specific GUIDs, the Toolkit connection number and user sign-in identifiers from the published screenshots. I did not publish private keys, passwords or SAML request/response payloads.
 
 **What these fields do:** The Entity ID identifies the service provider; the ACS/Reply URL is where the service provider receives the SAML response; the Sign-on URL is where an SP-initiated login begins. The NameID maps the identity Entra sends to the matching account in the Toolkit. The Toolkit validates the signed assertion using the identity provider's public signing certificate.
 
 ## 7. I tested the authorised user — Amina Yusuf
 
-I initiated the sign-in through the Toolkit's generated SP-initiated login URL and authenticated as Amina. The Microsoft Entra sign-in log for **DeepNode IT Support Portal - Lab** showed:
+I initiated the sign-in through the Toolkit's generated SP-initiated login URL and authenticated as Amina. and i checked The Microsoft Entra sign-in log for **DeepNode IT Support Portal - Lab** these two crieteria:
 
 - Status: **Success**
 - Authentication protocol: **SAML 2.0**
@@ -181,7 +179,7 @@ I initiated the sign-in through the Toolkit's generated SP-initiated login URL a
 
 ![Amina's SAML Toolkit session](screenshots/14-amina-saml-toolkit-session-redacted.png)
 
-*Figure 14. I captured the Toolkit session used during the Amina test. This is supporting application-side screenshot; the Entra sign-in log below is the protocol screenshot.*
+*Figure 14. This is supporting application-side screenshot; the Entra sign-in log below is the protocol screenshot.*
 
 ![Microsoft Entra sign-in log showing SAML 2.0](screenshots/15-saml20-protocol-evidence-redacted.png)
 
@@ -191,7 +189,6 @@ I initiated the sign-in through the Toolkit's generated SP-initiated login URL a
 
 *Figure 16. I confirmed the successful sign-in status for the DeepNode enterprise application in Amina's sign-in logs.*
 
-This is the strongest evidence in the lab that the SAML federation exchange completed for the assigned user. I kept the log's request IDs, tenant IDs, token identifiers and user principal name out of the repository screenshots.
 
 ## 8. I tested the unassigned user — Grace Bello
 
@@ -207,7 +204,7 @@ After recording the expected `AADSTS50105` denial, I restored Grace's sign-in bl
 
 ![Grace's sign-in block restored after the negative test](screenshots/18-grace-sign-in-blocked-after-negative-test-redacted.png)
 
-*Figure 18. After recording the expected denial, I restored Grace's sign-in block and verified the account status. The screenshot is redacted before publication.*
+*Figure 18. After recording the expected denial, I restored Grace's sign-in block and verified the account status.*
 
 
 ## Lessons learned
@@ -219,9 +216,7 @@ After recording the expected `AADSTS50105` denial, I restored Grace's sign-in bl
 - A failed application attempt can be the expected result of a successful access-control policy. In this case, `AADSTS50105` was evidence that the assignment boundary worked.
 - Sign-in logs should be read by application, status and authentication protocol. A successful **My Apps** event is not a substitute for the application's own SAML sign-in event.
 
-## Evidence
 
-The `screenshots/` directory contains redacted evidence for P2 user creation and licensing, group creation and membership, PIM role review, application assignment controls, SAML configuration, successful application sign-in, SAML 2.0 protocol identification, the AADSTS50105 denial and the restored sign-in block after testing.
 
 ## Next lab
 
