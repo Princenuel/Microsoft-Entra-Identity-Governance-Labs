@@ -77,7 +77,7 @@ I then submitted the bulk operation and checked the operation result before refr
 
 ### 5. I verified the resulting user inventory
 
-After refreshing **All users**, I observed eight accounts in total: three pre-existing accounts and five newly created test users. The screenshot also shows the new users as Member accounts.
+After refreshing **All users**, I observed eight accounts in total: three pre-existing accounts and five newly created test users.
 
 ![All users after the bulk import](screenshots/03-users-after-import-redacted.png)
 
@@ -103,11 +103,8 @@ After refreshing **All users**, I observed eight accounts in total: three pre-ex
 - I kept the password-bearing CSV out of Git and public documentation.
 - I treated user creation, group membership, directory-role assignment and resource access as separate administrative tasks.
 - I redacted screenshots to avoid revealing tenant identifiers, UPNs, administrator details and other sign-in information.
-- I verified the resulting user count rather than treating the upload-success notification as proof that all records were visible.
+- I ensured that the resulting user count corresponds with expected number of users in total, this can be useful when creating with a large bulk-user template.
 
-## Screenshot
-
-The `screenshots/` directory contains redacted evidence for the CSV upload stage, successful bulk-create submission and post-import user inventory.
 
 ## Next lab
 
