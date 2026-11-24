@@ -33,7 +33,7 @@ I am documenting hands-on Microsoft Entra ID administration, identity and access
 
 ## Documentation format
 
-Each lab contains the business scenario, objectives, environment, implementation steps, observed results, security considerations, lessons learned and redacted screenshots. I document what I actually configured and distinguish verified results from pending cleanup or untested assumptions.
+Each lab contains the business scenario, objectives, environment, implementation steps, observed results, security considerations, lessons learned and redacted screenshots.
 
 ## Security and privacy
 
