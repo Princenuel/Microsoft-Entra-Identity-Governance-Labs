@@ -25,7 +25,7 @@ I also configured conditional SAML NameID mapping so that internal members and e
 | Application assignment | Required |
 | Federation protocol validated | SAML 2.0 |
 
-The SAML Toolkit is a sample application used for practice, not a production service.
+The SAML Toolkit is a sample application used for practice.
 
 ## 1. I restricted default guest directory access
 
