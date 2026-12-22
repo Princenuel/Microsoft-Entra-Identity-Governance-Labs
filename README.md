@@ -8,9 +8,9 @@ I am documenting hands-on Microsoft Entra ID administration, identity and access
 
 |Lab|Topic|Status|
 |-|-|-|
-|01|\[Bulk user provisioning using CSV](.01-Bulk-User-Provisioning/LAB-01-Bulk-User-Provisioning.md)|Completed|
-|02|\[Security groups, least-privilege application assignment and SAML SSO](.02-Security-Groups-and-Least-Privilege/LAB-02-Security-Groups-and-Least-Privilege.md)|Completed|
-|03|\[External identity governance: B2B guest onboarding and application access](.03-External-Identity-Governance/LAB-03-External-Identity-Governance.md)|In Progress|
+|01|[Bulk user provisioning using CSV](./01-Bulk-User-Provisioning/LAB-01-Bulk-User-Provisioning.md)|Completed|
+|02|[Security groups, least-privilege application assignment and SAML SSO](./02-Security-Groups-and-Least-Privilege/LAB-02-Security-Groups-and-Least-Privilege.md)|Completed|
+|03|[External identity governance: B2B guest onboarding and application access](./03-External-Identity-Governance/LAB-03-External-Identity-Governance.md)|In Progress|
 |04|Authentication and Conditional Access|Planned|
 |05|Identity governance and access reviews|Planned|
 
